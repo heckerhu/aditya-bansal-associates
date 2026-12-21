@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Compliance calendar | Aditya Bansal &amp; Associates</title>
+    <meta name="description" content="An interactive planning calendar for GST, TDS, advance tax and other business tax deadlines in India.">
+    <meta name="theme-color" content="#112b49">
+    <link rel="icon" href="images/logo.webp">
+    <link rel="stylesheet" href="styles.css">
+    <script src="site.js" defer></script>
+  </head>
+  <body class="page-calendar">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="header">
+      <div class="wrap head-in">
+        <a class="brand" href="index.html" aria-label="Aditya Bansal &amp; Associates, Chartered Accountants, home">
+        <span class="mark"><img width="160" height="160" src="images/logo.webp" alt=""></span>
+        <span>Aditya Bansal &amp; Associates<small>Chartered Accountants</small></span></a>
+        <button type="button" class="toggle" aria-label="Main menu" aria-expanded="false" aria-controls="nav">
+        <svg class="icon i-menu" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+        <svg class="icon i-close" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16m0-16L4 20"/></svg></button>
+        <nav id="nav" aria-label="Main navigation">
+          <ul class="menu">
+            <li class="drop">
+              <button type="button" aria-expanded="false" aria-controls="menu-services" class="nav-key">Services
+              <svg class="icon i-down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+              <ul id="menu-services" class="sub">
+                <li>
+                  <a href="services.html">All services</a>
+                </li>
+                <li>
+                  <a href="accounting.html">Accounting</a>
+                </li>
+                <li>
+                  <a href="gst-filing.html">GST filing</a>
+                </li>
+                <li>
+                  <a href="tds.html">TDS</a>
+                </li>
+                <li>
+                  <a href="auditing.html">Auditing</a>
+                </li>
+                <li>
+                  <a href="financial-planning.html">Financial planning</a>
+                </li>
+                <li>
+                  <a href="budgeting.html">Budgeting</a>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="industries.html">Industries</a>
+            </li>
+            <li class="drop">
+              <button type="button" aria-expanded="false" aria-controls="menu-resources" class="nav-key current">Resources
+              <svg class="icon i-down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+              <ul id="menu-resources" class="sub">
+                <li>
+                  <a href="resources.html">All resources</a>
+                </li>
+                <li>
+                  <a aria-current="page" href="calendar.html">Compliance calendar</a>
+                </li>
+                <li>
+                  <a href="checklist.html">Monthly checklist</a>
+                </li>
+                <li>
+                  <a href="articles.html">Business guides</a>
+                </li>
+                <li>
+                  <a href="faq.html">Frequently asked questions</a>
+                </li>
+              </ul>
+            </li>
+            <li>
+              <a href="about.html">Our firm</a>
+            </li>
+            <li class="contact-item">
+              <a class="btn" href="contact.html">Contact us</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <header class="intro">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <svg class="icon i-next" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><a href="resources.html">Resources</a>
+            <svg class="icon i-next" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg><span aria-current="page">Compliance calendar</span>
+          </nav>
+          <h1>Compliance calendar</h1>
+          <p class="lead">Choose a marked day to see the filings and payments due.</p>
+        </div>
+      </header>
+      <section class="wrap section tools">
+        <div class="notice">
+          Typical dates may change by government notification. Check the official portals before filing.
+        </div>
+        <noscript>Please enable JavaScript to browse dates or use the official references below.</noscript>
+        <div id="calendar" hidden>
+          <div class="filters">
+            <button class="btn outline" id="filter-button" type="button" aria-controls="filter-fields" aria-expanded="false">Filters
+            <svg class="icon i-down" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+            <div id="filter-fields">
+              <label>Show dates for
+              <select id="tax" name="tax">
+                <option value="all">All obligations</option>
+                <option value="gst">GST</option>
+                <option value="tds">TDS</option>
+                <option value="income">Income tax</option>
+              </select>
+              </label>
+              <label>GST filing frequency
+              <select id="gst" name="gst">
+                <option value="monthly">Monthly</option>
+                <option value="quarterly">Quarterly (Delhi QRMP)</option>
+              </select>
+              </label>
+            </div>
+            <button type="button" class="btn outline" id="current" aria-label="Today, show current month">Today</button>
+            <button type="button" class="print btn outline">
+            <svg class="icon i-print" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8V2h12v6M6 17H2V8h20v9h-4M6 14h12v8H6zM18 11h1"/></svg>Print</button>
+            <p class="small" id="filter-summary" role="status"></p>
+          </div>
+          <div class="cal-layout">
+            <div class="month-view">
+              <div class="pager">
+                <button type="button" id="prev" aria-label="Previous month">
+                <svg class="icon i-prev" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+                <h2 id="month-label" aria-live="polite"></h2>
+                <button type="button" id="next" aria-label="Next month">
+                <svg class="icon i-next" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+              </div>
+              <table id="days" aria-labelledby="month-label"></table>
+              <div class="legend">
+                <span>Filing or payment</span><span>Today</span>
+              </div>
+            </div>
+            <div class="events">
+              <div class="event-heading">
+                <h2 id="due-label">Due dates</h2>
+                <button type="button" class="text-link" id="all-days" hidden>Show full month</button>
+              </div>
+              <div id="event-list" aria-live="polite">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="rows references">
+          <details>
+            <summary><span>Which dates are included?</span>
+            <svg class="icon i-add" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+            <div class="answer">
+              <p>GST dates cover regular monthly filers or Delhi taxpayers under Quarterly Return Monthly Payment (QRMP). Choose the frequency that matches your registration. Quarterly GSTR-3B dates vary by state.</p>
+              <p>TDS dates cover regular non-government deductors, excluding special challan-cum-statement transactions. Advance tax follows the standard four-instalment schedule. Some taxpayers have a different schedule. Income tax return and audit dates cover common business cases, excluding special reporting cases.</p>
+            </div>
+          </details>
+          <details>
+            <summary><span>Official references</span>
+            <svg class="icon i-add" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+            <div class="answer">
+              <ul>
+                <li>
+                  <a class="text-link" href="https://www.gst.gov.in/">GST portal</a> and <a class="text-link" href="https://www.incometax.gov.in/iec/foportal/">Income Tax Department</a>
+                </li>
+                <li>
+                  <a class="text-link" href="https://tutorial.gst.gov.in/userguide/returns/GSTR_1.htm">GSTR-1</a>, <a class="text-link" href="https://tutorial.gst.gov.in/userguide/returns/GSTR3B.htm">GSTR-3B</a> and <a class="text-link" href="https://tutorial.gst.gov.in/userguide/returns/FAQs_gstr9.htm">annual GST return</a>
+                </li>
+                <li>
+                  <a class="text-link" href="https://cbic-gst.gov.in/pdf/amended-01012022-CGST-Rules-2017-Part-A.pdf#page=75">CGST Rules, including Delhi QRMP dates (PDF)</a>
+                </li>
+                <li>
+                  <a class="text-link" href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-03/En-Notified-IT-Rules-2026-20-03-2026.pdf#page=163">Income-tax Rules, 2026, including TDS statements (PDF)</a>
+                </li>
+                <li>
+                  <a class="text-link" href="https://www.incometaxindia.gov.in/documents/d/guest/income_tax_act_2025_as_amended_by_fa_act_2026-pdf#page=512">Income-tax Act, 2025, including advance tax (PDF)</a>
+                </li>
+                <li>
+                  <a class="text-link" href="https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/income-tax-returns">Business return dates</a> and <a class="text-link" href="https://www.incometax.gov.in/iec/foportal/latest-news/11961">Circular 07/2026 on audit extensions</a>
+                </li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section class="invite">
+        <div class="wrap">
+          <h2>Which deadlines apply to you?</h2>
+          <div class="actions">
+            <a class="btn" href="contact.html">
+            <svg class="icon i-mail" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Make an enquiry</a>
+            <a class="btn outline" href="https://wa.me/918920440500">
+            <svg class="icon i-wa" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 17.1A10 10 0 1 1 7 20.6L2 22Z"/><path fill="currentColor" stroke="none" d="M8.5 6.3c-.4 0-.8.1-1.2.6-.5.5-1.1 1.2-1.1 2.4 0 1.1.8 2.8 2.9 5 1.8 2 4.9 3.4 6.6 3.2 1.1-.2 2.3-.9 2.5-2.2.1-.5 0-.8-.4-1l-2.6-1.2c-.3-.1-.5 0-.8.4l-1 1.2c-1.8-.5-3.4-2.2-4.1-3.6l1-1.3c.2-.3.1-.6 0-.9l-1-2.3c-.2-.3-.4-.3-.8-.3Z"/></svg>WhatsApp</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <div class="foot-row">
+          <div>
+            <a href="index.html" class="foot-name">Aditya Bansal &amp; Associates</a>
+            <p>Chartered Accountants</p>
+            <address>101A, Crown Heights, Sector 10, Rohini, New Delhi 110085</address><a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=101A%2C%20Crown%20Heights%2C%20Sector%2010%2C%20Rohini%2C%20New%20Delhi%20110085">Get directions</a>
+          </div>
+          <nav aria-label="Practice">
+            <strong>Practice</strong><a href="services.html">Services</a>
+            <a href="industries.html">Industries</a>
+            <a href="about.html">Our firm</a>
+            <a href="about.html#careers">Careers</a>
+          </nav>
+          <nav aria-label="Resources">
+            <strong>Resources</strong><a href="calendar.html">Compliance calendar</a>
+            <a href="checklist.html">Monthly checklist</a>
+            <a href="articles.html">Business guides</a>
+            <a href="faq.html">FAQs</a>
+          </nav>
+          <div>
+            <strong>Contact</strong><a href="tel:+918920440500">+91 89204 40500</a>
+            <a href="mailto:ca.adibansal@gmail.com">ca.adibansal@gmail.com</a>
+            <a href="https://wa.me/918920440500">WhatsApp</a>
+            <a href="https://www.linkedin.com/company/ca-aditya-bansal/">LinkedIn</a>
+          </div>
+        </div>
+        <div class="legal">
+          <p>This website provides general information about the firm and its services. It is not professional advice. Please consult us about your specific situation. Due dates shown are typical and may change by government notification.</p>
+          <p>© Aditya Bansal &amp; Associates, Chartered Accountants</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
