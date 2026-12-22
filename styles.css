@@ -529,3 +529,4 @@ main>:first-child{border-top:0}
 .header .contact-item .btn{background:none!important;color:#1d1d1f!important;border:0!important;border-radius:0;padding:0!important;min-height:3.5rem!important;font-size:inherit!important;font-weight:400!important;transform:none!important}
 .header .contact-item .btn:hover{background:none!important;color:var(--accent)!important}
 @media(max-width:65.99rem){.header .contact-item .btn{justify-content:flex-start;min-height:3rem!important;font-size:1rem!important;margin:0;width:100%}}
+.header .contact-item,.header .contact-item .btn{margin:0!important;line-height:1.3!important}
