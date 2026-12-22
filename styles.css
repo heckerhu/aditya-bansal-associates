@@ -505,3 +505,23 @@ main>:first-child{border-top:0}
  #nav{flex:none}
  .header .menu{gap:clamp(2rem,3.4vw,3.25rem)}
 }
+
+/* Top bar: own layout, Apple-inspired finish (thin, translucent, regular type) */
+.head-in{width:min(calc(100% - 2 * var(--gutter)),var(--measure));min-height:3.5rem}
+.header .brand{font-size:1rem;gap:.6rem}
+.header .mark{height:2rem}
+.header .brand>span{gap:.2rem}
+.header .brand small{display:block;font-size:.58rem;letter-spacing:.2em;color:var(--muted)}
+.header .contact-item .btn{background:var(--ink)!important;color:white!important;border-radius:999px;padding:.3rem .9rem!important;min-height:1.9rem!important;font-size:.8rem!important}
+.header .contact-item .btn:hover{background:#23486d!important;color:white!important}
+@media(min-width:66rem){
+ .head-in{justify-content:space-between;min-height:3.5rem}
+ .header .menu{font-size:.84rem;gap:clamp(1.5rem,2.6vw,2.4rem)}
+ .header .menu a:not(.btn),.header .nav-key{min-height:3.5rem}
+}
+@media(max-width:65.99rem){
+ .head-in{min-height:3.25rem}
+ .header .mark{height:1.8rem}
+ .enhanced #nav{max-height:calc(100dvh - 3.25rem)}
+ .header .contact-item .btn{width:100%;justify-content:center;min-height:2.6rem!important;font-size:.95rem!important;margin-bottom:.5rem}
+}
