@@ -460,3 +460,9 @@ b,strong,h3,h4,h5,h6,th,dt,summary,legend,label{font-weight:500}
 }
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* Top bar: regular weight; arrow on main CTA */
+.header .menu,.header .menu a,.header .nav-key,.header .brand small{font-weight:400}
+.header .contact-item .btn{font-weight:500}
+.cta .i-arrow{transition:transform .25s ease}
+.cta:hover .i-arrow{transform:translateX(3px)}
