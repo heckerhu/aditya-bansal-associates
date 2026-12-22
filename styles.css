@@ -463,6 +463,13 @@ b,strong,h3,h4,h5,h6,th,dt,summary,legend,label{font-weight:500}
 
 /* Top bar: regular weight; arrow on main CTA */
 .header .menu,.header .menu a,.header .nav-key,.header .brand small{font-weight:400}
-.header .contact-item .btn{font-weight:500}
+.header .contact-item .btn,.btn.cta{font-weight:400!important}
 .cta .i-arrow{transition:transform .25s ease}
 .cta:hover .i-arrow{transform:translateX(3px)}
+
+/* Brand lockup */
+.header .brand{gap:.7rem;align-items:center;line-height:1}
+.header .mark{position:static;overflow:visible;display:block;width:auto;height:2.4rem;flex:none}
+.header .brand>span{display:flex;flex-direction:column;justify-content:center;gap:.3rem;padding-left:.7rem;border-left:1px solid var(--line);line-height:1.1}
+.header .brand small{margin:0;line-height:1}
+@media(max-width:65.99rem){.header .mark{height:2.1rem}}
